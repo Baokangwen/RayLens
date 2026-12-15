@@ -1,0 +1,17 @@
+services:
+  raylens:
+    build: .
+    image: raylens:latest
+    container_name: raylens
+    restart: unless-stopped
+    ports:
+      - "${RAYLENS_PORT:-8000}:8000"
+    environment:
+      - DATA_ROOT=/data
+      - DEFAULT_WATCH_DIR=${DEFAULT_WATCH_DIR:-}
+      - DEFAULT_FPS=${DEFAULT_FPS:-3.0}
+      - FRAME_CACHE_SIZE=${FRAME_CACHE_SIZE:-16}
+      - WATCHER_POLL_INTERVAL=${WATCHER_POLL_INTERVAL:-0.2}
+    volumes:
+      # Mount your beamline CBF storage read-only (:ro) into /data
+      - "${HOST_DATA_ROOT:-./mock_data}:/data:ro"

@@ -93,6 +93,20 @@ With the server running and the viewer open in `LIVE` mode, stream new mock fram
 python backend/scripts/mock_pilatus.py --live --fps 2 --start-index 21
 ```
 
+### 6. Docker Deployment (Recommended for Beamline Servers)
+
+Build and start RayLens with read-only storage mount:
+
+```bash
+HOST_DATA_ROOT=/data/pilatus6m docker compose up -d --build
+```
+
+Optional environment variables:
+- `HOST_DATA_ROOT`: Host path containing `.cbf` datasets (mounted read-only to `/data`)
+- `RAYLENS_PORT`: Exposed host port (default `8000`)
+- `DEFAULT_WATCH_DIR`: Relative subdirectory under `HOST_DATA_ROOT` to watch on startup
+- `DEFAULT_FPS`: Max Live refresh rate (default `3.0`)
+
 ---
 
 ## Environment Variables
